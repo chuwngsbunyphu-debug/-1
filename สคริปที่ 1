@@ -1,0 +1,89 @@
+local player = game.Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Parent = player:WaitForChild("PlayerGui")
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+
+-- BLACK SCREEN
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1,0,1,0)
+bg.BackgroundColor3 = Color3.new(0,0,0)
+bg.BorderSizePixel = 0
+bg.Parent = gui
+
+-- MATRIX TEXT
+local text = Instance.new("TextLabel")
+text.Size = UDim2.new(1,0,1,0)
+text.BackgroundTransparency = 1
+text.TextColor3 = Color3.fromRGB(0,255,0)
+text.Font = Enum.Font.Code
+text.TextSize = 14
+text.TextXAlignment = Enum.TextXAlignment.Left
+text.TextYAlignment = Enum.TextYAlignment.Top
+text.TextWrapped = true
+text.Text = ""
+text.Parent = bg
+
+-- RAINBOW EFFECT IMAGE
+local ring = Instance.new("ImageLabel")
+ring.AnchorPoint = Vector2.new(0.5,0.5)
+ring.Position = UDim2.new(0.5,0,0.5,0)
+ring.Size = UDim2.new(0,200,0,200)
+ring.BackgroundTransparency = 1
+ring.Image = "rbxassetid://3926305904"
+ring.Parent = bg
+
+local chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789กขคงจฉช"
+
+local function randomLine()
+    local s = ""
+    for i=1,120 do -- เพิ่มความยาว
+        local r = math.random(1,#chars)
+        s = s .. chars:sub(r,r)
+    end
+    return s
+end
+
+-- MATRIX EFFECT
+task.spawn(function()
+
+    local start = tick()
+
+    while tick() - start < 7 do
+
+        text.Text = text.Text .. randomLine() .. "\n"
+
+        if #text.Text > 12000 then
+            text.Text = string.sub(text.Text,3000)
+        end
+
+        task.wait(0.01)
+
+    end
+
+end)
+
+-- RAINBOW + SPIN EFFECT
+task.spawn(function()
+
+    local start = tick()
+
+    while tick() - start < 7 do
+
+        ring.Rotation += 6
+        ring.Size += UDim2.new(0,2,0,2)
+
+        -- เปลี่ยนสีทุกสี
+        local hue = (tick()*0.3)%1
+        ring.ImageColor3 = Color3.fromHSV(hue,1,1)
+
+        task.wait(0.02)
+
+    end
+
+end)
+
+task.wait(7)
+
+gui:Destroy()
